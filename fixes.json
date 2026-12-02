@@ -1,0 +1,178 @@
+[
+ {
+  "sec": "main",
+  "key": "2.1",
+  "title": "Релевантний заголовок сторінки",
+  "why": "Заголовок у вкладці браузера та в списку вкладок екранного зчитувача має описувати саме цю сторінку, а не бути службовим словом «Головна».",
+  "old": "<title>Головна</title>",
+  "new": "<title>Campus Market — студентський маркетплейс: рюкзаки, лампи, канцелярія</title>",
+  "check": "axe не перевіряє змістовність заголовка; вручну: у списку вкладок і в заголовку вікна видно призначення сторінки, NVDA озвучує його повністю.",
+  "group": "main",
+  "file": "main.html"
+ },
+ {
+  "sec": "main",
+  "key": "2.2",
+  "title": "Мова сторінки",
+  "why": "Атрибут lang дає змогу синтезатору мовлення правильно вимовляти український текст і перемикати правила переносу та озвучення.",
+  "old": "<html>",
+  "new": "<html lang=\"uk\">",
+  "check": "у дереві доступності вузол html має мову uk; NVDA озвучує текст українським голосом.",
+  "group": "main",
+  "file": "main.html"
+ },
+ {
+  "sec": "main",
+  "key": "2.3",
+  "title": "Пропуск повторюваного контенту",
+  "why": "Посилання-пропуск стоїть першим у Tab-порядку, видиме лише при фокусі й веде одразу до вмісту, минаючи однакове для всіх сторінок меню.",
+  "old": "<body>\n\n  <div class=\"top\">",
+  "new": "<body>\n\n  <a class=\"skip-link\" href=\"#content\">Перейти до основного вмісту</a>\n\n  <header class=\"top\">",
+  "check": "Після завантаження перший Tab показує «Перейти до основного вмісту»; Enter переносить фокус у main.",
+  "group": "main",
+  "file": "main.html"
+ },
+ {
+  "sec": "main",
+  "key": "2.4",
+  "title": "Логічна ієрархія заголовків",
+  "why": "На сторінці не було h1, а рівні стрибали з h2 на h4. Ієрархія дає змогу переміщатися сторінкою за допомогою списку заголовків екранного зчитувача.",
+  "old": "    <h2>Студентські речі за чесною ціною</h2>",
+  "new": "      <h1 id=\"hero-title\">Студентські речі за чесною ціною</h1>",
+  "check": "axe: правило heading-order — 0 порушень; у NVDA (H) послідовність: h1 → h2 → h3 → h2 → h2.",
+  "group": "main",
+  "file": "main.html"
+ },
+ {
+  "sec": "main",
+  "key": "2.4b",
+  "title": "Заголовки другого й третього рівня",
+  "why": "Заголовок блоку товарів був h4 без h3 вище, а назви товарів — звичайними абзацами; тепер структура послідовна.",
+  "old": "    <h4>Хіти сезону 2020</h4>",
+  "new": "      <h2 id=\"hits-title\">Хіти сезону 2020</h2>",
+  "check": "Назви товарів озвучуються як заголовки третього рівня (h3).",
+  "group": "main",
+  "file": "main.html"
+ },
+ {
+  "sec": "main",
+  "key": "2.5",
+  "title": "Елементи-орієнтири (landmarks)",
+  "why": "Обгортки-«диві» замінено на header, nav, main і footer: екранний зчитувач будує список орієнтирів, і користувач переходить одразу до потрібної області.",
+  "old": "  <div class=\"top\">\n    <div class=\"logo\">Campus Market</div>\n    <div class=\"menu\">",
+  "new": "  <header class=\"top\">\n    <a class=\"logo\" href=\"main.html\" aria-label=\"Campus Market — на головну сторінку\">Campus Market</a>\n    <nav class=\"menu\" aria-label=\"Головна навігація\">",
+  "check": "axe: region — 0 порушень (увесь вміст у межах орієнтирів); у NVDA (D) — 5 орієнтирів.",
+  "group": "main",
+  "file": "main.html"
+ },
+ {
+  "sec": "main",
+  "key": "2.5b",
+  "title": "Основна область і підвал",
+  "why": "Вміст сторінки обгорнуто в main з id=content (ціль посилання-пропуску), а підвал — у footer з навігацією.",
+  "old": "  <div class=\"footer\">\n    <a href=\"about.html\">Про нас</a><br>",
+  "new": "  <footer class=\"footer\">\n    <nav aria-label=\"Навігація в підвалі сторінки\">\n      <h2 class=\"visually-hidden\">Додаткові посилання</h2>\n      <ul class=\"footer-links\">\n        <li><a href=\"about.html\">Про нас</a></li>",
+  "check": "Орієнтир contentinfo присутній; навігація в підвалі має власну назву.",
+  "group": "main",
+  "file": "main.html"
+ },
+ {
+  "sec": "main",
+  "key": "2.6",
+  "title": "Уникнення штучного tabindex",
+  "why": "Атрибути tabindex=\"1…4\" змінювали природний порядок обходу: фокус стрибав у меню, минаючи логотип і вміст. Вилучено всі штучні значення.",
+  "old": "      <a href=\"main.html\" tabindex=\"1\">Головна</a>\n      <a href=\"catalog.html\" tabindex=\"2\">Каталог</a>\n      <a href=\"delivery.html\" tabindex=\"3\">Доставка</a>\n      <a href=\"contacts.html\" tabindex=\"4\">Контакти</a>",
+  "new": "      <a href=\"main.html\" aria-current=\"page\">Головна</a>\n      <a href=\"catalog.html\">Каталог</a>\n      <a href=\"delivery.html\">Доставка</a>\n      <a href=\"contacts.html\">Контакти</a>",
+  "check": "axe: tabindex — 0; Tab обходить елементи в порядку DOM (пропуск → логотип → меню → CTA …).",
+  "group": "main",
+  "file": "main.html"
+ },
+ {
+  "sec": "css",
+  "key": "2.7",
+  "title": "Доступні кольори",
+  "why": "Сірий текст (#9a9a9a) і світлі посилання (#c0c0c0) на білому не проходять мінімум 4,5:1 (зміну внесено у styles.css, який підключений до обох сторінок). Кольори змінено на #212121 і #0b57d0, напис на жовтій кнопці — на #212121.",
+  "old": "  color: #9a9a9a;",
+  "new": "  color: #212121;",
+  "check": "Контраст тексту 16,1:1 (було 2,85:1); посилань — 5,9:1 (було 1,81:1); кнопки — 10,3:1 (було 1,78:1).",
+  "group": "main",
+  "file": "styles.css"
+ },
+ {
+  "sec": "main",
+  "key": "2.8",
+  "title": "Опис зображень",
+  "why": "Замість alt=\"image1\" і alt=\"lamp\" — опис того, що зображено; декоративний роздільник отримав порожній alt, щоб зчитувач його пропускав.",
+  "old": "      <img src=\"images/backpack.svg\" alt=\"image1\">",
+  "new": "        <img src=\"images/backpack.svg\" alt=\"Міський рюкзак із відділенням для ноутбука 15 дюймів\">",
+  "check": "axe: image-alt — було 1 порушення, стало 0; у списку зображень NVDA — 4 елементи, з них 1 декоративний (пропущений).",
+  "group": "main",
+  "file": "main.html"
+ },
+ {
+  "sec": "main",
+  "key": "2.9",
+  "title": "Семантичні елементи для відгуків",
+  "why": "Відгуки були абзацами з лапками. Елемент blockquote з cite позначає цитату програмно, і зчитувач повідомляє «цитата» та джерело.",
+  "old": "    <p>«Рюкзак витримує ноутбук і два конспекти, ношу щодня» — Олена, 2 курс</p>",
+  "new": "      <blockquote>\n        <p>Рюкзак витримує ноутбук і два конспекти, ношу щодня</p>\n        <footer>— <cite>Олена, 2 курс</cite></footer>\n      </blockquote>",
+  "check": "axe: 0 порушень; NVDA озвучує «цитата» та автора як cite.",
+  "group": "main",
+  "file": "main.html"
+ },
+ {
+  "sec": "main",
+  "key": "2.10",
+  "title": "Зрозумілий текст посилань",
+  "why": "Посилання «Тут» і три однакові «Детальніше» не мають сенсу поза контекстом — зчитувач читає їх списком. Текст зроблено описовим, а логотип отримав aria-label.",
+  "old": "    <a class=\"btn\" href=\"catalog.html\">Тут</a>",
+  "new": "      <a class=\"btn\" href=\"catalog.html\">Обрати товар у каталозі</a>",
+  "check": "axe: link-name — 0 і до, і після (текст формально є), тому проблему видно лише вручну: у списку посилань NVDA три однакові «Детальніше».",
+  "group": "main",
+  "file": "main.html"
+ },
+ {
+  "sec": "main",
+  "key": "2.11",
+  "title": "Групування пов'язаних посилань",
+  "why": "Шість посилань підвалу були розділені <br>. Список ul/li дає зчитувачу кількість елементів і межу групи.",
+  "old": "    <a href=\"blog.html\">Блог</a><br>\n    <a href=\"contacts.html\">Контакти</a>",
+  "new": "        <li><a href=\"blog.html\">Блог</a></li>\n        <li><a href=\"contacts.html\">Контакти</a></li>\n      </ul>",
+  "check": "NVDA: «список із 6 елементів»; axe — 0 порушень.",
+  "group": "main",
+  "file": "main.html"
+ },
+ {
+  "sec": "form",
+  "key": "3.1",
+  "title": "Мітки до елементів керування",
+  "why": "Поля мали лише placeholder, який зникає після введення і не є програмною міткою. Додано label з for/id і autocomplete.",
+  "old": "      <input type=\"text\" name=\"firstName\" placeholder=\"Ім'я\">",
+  "new": "        <label for=\"firstName\">Ім'я *</label>\n        <input type=\"text\" id=\"firstName\" name=\"firstName\" autocomplete=\"given-name\" placeholder=\"Ім'я\"\n               required aria-required=\"true\">",
+  "check": "axe не фіксує порушення, бо placeholder формально дає доступне ім'я; вручну: після введення тексту мітка зникає, а при автозаповненні зчитувач не називає поле.",
+  "group": "form",
+  "file": "form.html"
+ },
+ {
+  "sec": "form",
+  "key": "3.2",
+  "title": "Виділення обов'язкових полів",
+  "why": "Обов'язковість не була позначена ні візуально, ні програмно. Додано required, aria-required=\"true\", зірочку в мітці та пояснення над формою.",
+  "old": "      <input type=\"email\" name=\"email\" placeholder=\"Email\">",
+  "new": "        <label for=\"email\">Email *</label>\n        <input type=\"email\" id=\"email\" name=\"email\" autocomplete=\"email\" placeholder=\"name@example.com\"\n               required aria-required=\"true\" aria-describedby=\"email-hint\">\n        <p class=\"hint\" id=\"email-hint\">На цю адресу надійде підтвердження замовлення.</p>",
+  "check": "axe: 0 порушень; браузер не дає надіслати форму без заповнення; зчитувач додає «обов'язкове».",
+  "group": "form",
+  "file": "form.html"
+ },
+ {
+  "sec": "form",
+  "key": "3.3",
+  "title": "Групування пов'язаних елементів керування",
+  "why": "Радіокнопки способу доставки були окремими мітками під абзацом. fieldset із legend об'єднує їх в одну групу з назвою.",
+  "old": "      <p>Спосіб доставки</p>\n      <label><input type=\"radio\" name=\"shipping\" value=\"np\"> Нова пошта</label>",
+  "new": "        <fieldset>\n          <legend>Спосіб доставки</legend>\n          <label><input type=\"radio\" name=\"shipping\" value=\"np\" checked> Нова пошта</label>",
+  "check": "NVDA: «Спосіб доставки, група, 3 елементи»; axe — 0 порушень.",
+  "group": "form",
+  "file": "form.html"
+ }
+]
